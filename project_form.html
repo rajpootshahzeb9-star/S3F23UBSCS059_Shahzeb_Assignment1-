@@ -1,0 +1,94 @@
+<!-- Roll No: S3F23UBSCS059 | Name: Shahzeb | Web Programming (CASE-2163) | Assignment 1 - Question 2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for a Job | StudentGig Board&trade;</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 720px; margin: 20px auto; padding: 0 16px; line-height: 1.5; }
+    fieldset { margin: 14px 0; }
+    label { display: inline-block; margin: 4px 0; }
+    input[type="text"], input[type="email"], input[type="date"], select, textarea { width: 100%; max-width: 420px; padding: 6px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+
+  <h1>StudentGig Board&trade;</h1>
+  <h2>Job Application Form</h2>
+  <p>Fill in this form to apply for part-time work. <a href="index.html">&larr; Back to home page</a></p>
+
+  <form action="show_result.php" method="post">
+
+    <!-- Hidden field: my own roll number -->
+    <input type="hidden" name="roll_number" value="S3F23UBSCS059">
+
+    <fieldset>
+      <legend>Your details</legend>
+
+      <p>
+        <label for="full_name">Full name:</label><br>
+        <input type="text" id="full_name" name="full_name" placeholder="e.g. Ali Raza" required>
+      </p>
+
+      <p>
+        <label for="email">Email address:</label><br>
+        <input type="email" id="email" name="email" placeholder="e.g. ali@example.com" required>
+      </p>
+
+      <p>
+        <label for="available_from">Available to start from:</label><br>
+        <input type="date" id="available_from" name="available_from" required>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pay expectation</legend>
+
+      <!-- Second-last digit of roll number S3F23UBSCS059 is 5 (odd), so the options are in DESCENDING order -->
+      <p>
+        <label for="expected_rate">Expected pay per hour:</label><br>
+        <select id="expected_rate" name="expected_rate">
+          <option value="600">Rs. 600 per hour</option>
+          <option value="500">Rs. 500 per hour</option>
+          <option value="400">Rs. 400 per hour</option>
+          <option value="300">Rs. 300 per hour</option>
+          <option value="250">Rs. 250 per hour</option>
+          <option value="200">Rs. 200 per hour</option>
+        </select>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Preferred work mode (choose one)</legend>
+      <label><input type="radio" name="work_mode" value="On campus" required> On campus</label><br>
+      <label><input type="radio" name="work_mode" value="Online" required> Online (from home)</label><br>
+      <label><input type="radio" name="work_mode" value="Off campus"> Off campus (nearby)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Job categories you are interested in (choose any)</legend>
+      <label><input type="checkbox" name="job_interests[]" value="Tutoring"> Tutoring &amp; Teaching</label><br>
+      <label><input type="checkbox" name="job_interests[]" value="Data entry"> Data entry</label><br>
+      <label><input type="checkbox" name="job_interests[]" value="Social media"> Social media help</label><br>
+      <label><input type="checkbox" name="job_interests[]" value="Library"> Library / campus assistant</label><br>
+      <label><input type="checkbox" name="job_interests[]" value="Events"> Event helper</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>About you</legend>
+      <p>
+        <label for="about_me">Tell the employer about your skills and experience:</label><br>
+        <textarea id="about_me" name="about_me" rows="5" cols="45" maxlength="400" placeholder="Write a few lines here"></textarea>
+      </p>
+    </fieldset>
+
+    <p>
+      <input type="submit" name="apply" value="Submit Application">
+      <input type="reset" name="clear" value="Reset Form">
+    </p>
+
+  </form>
+
+</body>
+</html>
